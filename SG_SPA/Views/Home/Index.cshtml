@@ -1,0 +1,421 @@
+@model SG_SPA.Models.HomeViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    Layout = null;
+    ViewData["Title"] = "SG Demoliciones - Demolición, Escombros y Materiales Reciclados";
+    var whatsappNumber = Configuration["WhatsApp:PhoneNumber"] ?? "56900000000";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="mainNav" class="navbar navbar-expand-lg fixed-top sg-navbar">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="#inicio">
+                <img src="~/img/logo/SG_logo_sin_fondo.png" alt="SG Logo" height="48" />
+            </a>
+            <button class="navbar-toggler sg-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navMenu" aria-controls="navMenu"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                    <li class="nav-item">
+                        <a class="nav-link sg-nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link sg-nav-link" href="#servicios">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link sg-nav-link" href="#nosotros">Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="sg-btn-contact" href="#contacto">Contáctanos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== SECCIÓN INICIO / HERO ===== -->
+    <section id="inicio" class="sg-hero">
+        <div class="sg-hero-overlay">
+            <div class="sg-hero-content text-center">
+                <img src="~/img/logo/SG_logo_sin_fondo.png"
+                     alt="SG Demoliciones Logo"
+                     class="sg-hero-logo mb-4" />
+                <p class="sg-hero-tagline mb-4">
+                    Trabajos de demolición, retiro de escombros<br />
+                    y venta de materiales reciclados
+                </p>
+                <a href="#servicios" class="sg-btn-hero">
+                    Ver Servicios
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                         class="ms-2" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                              d="M8 1a.5.5 0 0 1 .5.5v11.793l3.146-3.147a.5.5 0 0 1 .708.708l-4 4a.5.5 0 0 1-.708 0l-4-4a.5.5 0 0 1 .708-.708L7.5 13.293V1.5A.5.5 0 0 1 8 1z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECCIÓN SERVICIOS ===== -->
+    <section id="servicios" class="sg-section sg-section-servicios">
+        <div class="container">
+            <h2 class="sg-section-heading text-center">Nuestros Servicios</h2>
+            <div class="sg-title-bar mx-auto mb-5"></div>
+
+            <div class="row g-4 justify-content-center">
+
+                @{ var imgsDemoliciones = Model.GetImages("demoliciones"); }
+                <div class="col-lg-4 col-md-6">
+                    <div class="sg-svc-card">
+                        <div class="sg-svc-card-icon">&#9881;</div>
+                        <h4 class="sg-svc-card-title">Demoliciones</h4>
+                        <p class="sg-svc-card-desc">
+                            Realizamos demoliciones totales y parciales con maquinaria especializada
+                            y un equipo altamente capacitado.
+                        </p>
+                        <button class="sg-btn-ver-mas"
+                                data-detail="demoliciones"
+                                data-images='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(imgsDemoliciones))'>
+                            + Ver más
+                        </button>
+                    </div>
+                </div>
+
+                @{ var imgsLimpieza = Model.GetImages("limpieza"); }
+                <div class="col-lg-4 col-md-6">
+                    <div class="sg-svc-card">
+                        <div class="sg-svc-card-icon">&#9744;</div>
+                        <h4 class="sg-svc-card-title">Limpieza de Materiales</h4>
+                        <p class="sg-svc-card-desc">
+                            Ofrecemos servicios completos de limpieza, clasificación y retiro de
+                            escombros y residuos de construcción.
+                        </p>
+                        <button class="sg-btn-ver-mas"
+                                data-detail="limpieza"
+                                data-images='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(imgsLimpieza))'>
+                            + Ver más
+                        </button>
+                    </div>
+                </div>
+
+                @{ var imgsObras = Model.GetImages("obras"); }
+                <div class="col-lg-4 col-md-6">
+                    <div class="sg-svc-card">
+                        <div class="sg-svc-card-icon">&#9636;</div>
+                        <h4 class="sg-svc-card-title">Obras</h4>
+                        <p class="sg-svc-card-desc">
+                            Fabricación e instalación de cierres perimetrales metálicos y acústicos
+                            para proyectos residenciales, comerciales e industriales.
+                        </p>
+                        <button class="sg-btn-ver-mas"
+                                data-detail="obras"
+                                data-images='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(imgsObras))'>
+                            + Ver más
+                        </button>
+                    </div>
+                </div>
+
+                @{ var imgsAsbesto = Model.GetImages("asbesto"); }
+                <div class="col-lg-4 col-md-6">
+                    <div class="sg-svc-card">
+                        <div class="sg-svc-card-icon">&#9888;</div>
+                        <h4 class="sg-svc-card-title">Retiro de Asbesto</h4>
+                        <p class="sg-svc-card-desc">
+                            Retiro seguro y controlado de materiales con asbesto con certificación
+                            y equipamiento especializado.
+                        </p>
+                        <button class="sg-btn-ver-mas"
+                                data-detail="asbesto"
+                                data-images='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(imgsAsbesto))'>
+                            + Ver más
+                        </button>
+                    </div>
+                </div>
+
+                @{ var imgsVentas = Model.GetImages("ventas"); }
+                <div class="col-lg-4 col-md-6">
+                    <div class="sg-svc-card">
+                        <div class="sg-svc-card-icon">&#9670;</div>
+                        <h4 class="sg-svc-card-title">Venta de Materiales Reciclados</h4>
+                        <p class="sg-svc-card-desc">
+                            Comercializamos materiales reciclados de construcción: ladrillos,
+                            cerámicas, madera reutilizable, áridos y otros insumos recuperados.
+                        </p>
+                        <button class="sg-btn-ver-mas"
+                                data-detail="ventas"
+                                data-images='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(imgsVentas))'>
+                            + Ver más
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TEXTOS OCULTOS PARA MODAL DE SERVICIOS ===== -->
+    <div class="d-none" aria-hidden="true">
+
+        <div id="detail-demoliciones">
+            <h2 class="sg-service-title">Demoliciones</h2>
+            <div class="sg-title-bar"></div>
+            <p class="sg-service-desc">
+                Realizamos demoliciones totales y parciales con maquinaria especializada
+                y un equipo altamente capacitado. Trabajamos bajo estrictos protocolos
+                de seguridad, garantizando una ejecución eficiente y sin contratiempos.
+            </p>
+            <p class="sg-service-desc">
+                Abordamos proyectos de cualquier escala: desde la demolición de muros
+                y estructuras menores hasta grandes inmuebles comerciales e industriales.
+                Cada trabajo se coordina respetando las normativas municipales y
+                medioambientales vigentes.
+            </p>
+            <ul class="sg-service-list">
+                <li>Demolición total de inmuebles</li>
+                <li>Demolición parcial y selectiva</li>
+                <li>Derribo de muros y tabiques</li>
+                <li>Retiro inmediato de escombros</li>
+            </ul>
+        </div>
+
+        <div id="detail-limpieza">
+            <h2 class="sg-service-title">Limpieza de Materiales</h2>
+            <div class="sg-title-bar"></div>
+            <p class="sg-service-desc">
+                Ofrecemos servicios completos de limpieza, clasificación y retiro de
+                escombros y residuos de construcción. Gestionamos los desechos de forma
+                organizada y responsable, manteniendo su obra o propiedad impecable.
+            </p>
+            <p class="sg-service-desc">
+                Cumplimos rigurosamente con las normativas medioambientales para la
+                disposición de residuos sólidos. Separamos los materiales recuperables
+                de los desechos finales, optimizando costos y contribuyendo al reciclaje.
+            </p>
+            <ul class="sg-service-list">
+                <li>Retiro de escombros en general</li>
+                <li>Clasificación de residuos de obra</li>
+                <li>Limpieza post-demolición</li>
+                <li>Disposición final autorizada</li>
+            </ul>
+        </div>
+
+        <div id="detail-obras">
+            <h2 class="sg-service-title">Obras</h2>
+            <div class="sg-title-bar"></div>
+            <p class="sg-service-desc">
+                Nos especializamos en la fabricación e instalación de cierres perimetrales
+                metálicos y acústicos para proyectos residenciales, comerciales e industriales.
+                Diseñamos y ejecutamos soluciones a medida que combinan resistencia estructural
+                con un alto nivel de aislación sonora.
+            </p>
+            <p class="sg-service-desc">
+                Cada cierre es fabricado con materiales de primera calidad, cumpliendo
+                normativas de seguridad y medioambientales vigentes. Entregamos proyectos
+                en plazo, con los más altos estándares de terminación y durabilidad.
+            </p>
+            <ul class="sg-service-list">
+                <li>Cierres perimetrales metálicos</li>
+                <li>Paneles acústicos perimetrales</li>
+                <li>Cercos y divisiones industriales</li>
+                <li>Instalación y mantención de cierres</li>
+            </ul>
+        </div>
+
+        <div id="detail-asbesto">
+            <h2 class="sg-service-title">Retiro de Asbesto</h2>
+            <div class="sg-title-bar"></div>
+            <p class="sg-service-desc">
+                Realizamos el retiro seguro y controlado de materiales con asbesto
+                (amianto) en inmuebles residenciales, comerciales e industriales.
+                Nuestro equipo cuenta con la certificación y el equipamiento necesario
+                para ejecutar este trabajo minimizando el riesgo de exposición a fibras.
+            </p>
+            <p class="sg-service-desc">
+                Cumplimos estrictamente con las normativas del Ministerio de Salud y
+                medioambientales vigentes en materia de manejo de sustancias peligrosas,
+                garantizando la disposición final del material en sitios autorizados.
+            </p>
+            <ul class="sg-service-list">
+                <li>Diagnóstico y evaluación de riesgo</li>
+                <li>Retiro con protocolo de seguridad certificado</li>
+                <li>Embalaje y transporte especializado</li>
+                <li>Disposición final en sitio autorizado</li>
+            </ul>
+        </div>
+
+        <div id="detail-ventas">
+            <h2 class="sg-service-title">Venta de Materiales Reciclados</h2>
+            <div class="sg-title-bar"></div>
+            <p class="sg-service-desc">
+                Comercializamos materiales reciclados de construcción como ladrillos,
+                cerámicas, madera reutilizable, áridos y otros insumos recuperados de
+                nuestros trabajos de demolición y limpieza.
+            </p>
+            <p class="sg-service-desc">
+                Ofrecemos alternativas económicas y sustentables para sus proyectos,
+                contribuyendo activamente a la economía circular y al cuidado del
+                medioambiente. Consulte disponibilidad y precios con nuestro equipo.
+            </p>
+            <ul class="sg-service-list">
+                <li>Ladrillos y bloques usados</li>
+                <li>Madera recuperada</li>
+                <li>Áridos y granulados</li>
+                <li>Cerámicas y revestimientos</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- ===== SECCIÓN NOSOTROS ===== -->
+    <section id="nosotros" class="sg-section sg-section-nosotros">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-8">
+                    <h2 class="sg-section-heading">¿Quiénes Somos?</h2>
+                    <div class="sg-title-bar mb-4"></div>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="sg-nosotros-card">
+                                <h5 class="sg-nosotros-card-title">Nuestra Empresa</h5>
+                                <p>
+                                    En SG Demoliciones somos un equipo de profesionales especializados
+                                    en servicios de demolición, retiro de escombros y gestión de materiales
+                                    de construcción. Con años de experiencia en el sector, ofrecemos soluciones
+                                    integrales para proyectos residenciales, comerciales e industriales.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="sg-nosotros-card">
+                                <h5 class="sg-nosotros-card-title">Nuestro Compromiso</h5>
+                                <p>
+                                    Ejecutamos cada trabajo con maquinaria moderna, cumpliendo todas las
+                                    normativas de seguridad vigentes. Realizamos limpieza y clasificación
+                                    de escombros para su correcta disposición o reciclaje. Comercializamos
+                                    materiales reciclados, contribuyendo a la economía circular y al
+                                    cuidado del medioambiente.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center">
+                    <img src="~/img/logo/SG_logo_sin_fondo.png"
+                         alt="SG Demoliciones Logo"
+                         class="sg-nosotros-logo" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SECCIÓN CONTACTO ===== -->
+    <section id="contacto" class="sg-section sg-section-contacto">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-7 col-md-9">
+                    <h2 class="sg-section-heading text-center">Contáctanos</h2>
+                    <div class="sg-title-bar mx-auto mb-4"></div>
+                    <p class="text-center sg-contacto-subtitle mb-5">
+                        Cuéntanos sobre tu proyecto y te respondemos a la brevedad.
+                    </p>
+
+                    <div id="contactAlert" class="alert d-none" role="alert"></div>
+
+                    <form id="contactForm" class="sg-contact-form">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-4">
+                            <label for="NombreCompleto" class="form-label sg-label">Nombre Completo *</label>
+                            <input type="text" class="form-control sg-input" id="NombreCompleto"
+                                   name="NombreCompleto" placeholder="Ingrese su nombre completo" required />
+                        </div>
+                        <div class="mb-4">
+                            <label for="Email" class="form-label sg-label">Correo Electrónico *</label>
+                            <input type="email" class="form-control sg-input" id="Email"
+                                   name="Email" placeholder="ejemplo@correo.com" required />
+                        </div>
+                        <div class="mb-4">
+                            <label for="Telefono" class="form-label sg-label">Teléfono * (mínimo 8 caracteres)</label>
+                            <input type="tel" class="form-control sg-input" id="Telefono"
+                                   name="Telefono" placeholder="+56 9 XXXX XXXX"
+                                   minlength="8" required />
+                        </div>
+                        <div class="mb-4">
+                            <label for="Comentario" class="form-label sg-label">Comentario *</label>
+                            <textarea class="form-control sg-input" id="Comentario"
+                                      name="Comentario" rows="5"
+                                      placeholder="Describe tu proyecto o consulta..." required></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="sg-btn-send" id="btnEnviar">
+                                <span id="btnText">Enviar Mensaje</span>
+                                <span id="btnSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="sg-footer">
+        <div class="container text-center">
+            <img src="~/img/logo/SG_logo_sin_fondo.png" alt="SG Logo" height="40" class="mb-2" />
+            <p class="mb-0 sg-footer-text">
+                &copy; @DateTime.Now.Year SG Demoliciones &mdash; Demolición, Retiro de Escombros y Venta de Materiales Reciclados
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===== BOTÓN FLOTANTE WHATSAPP ===== -->
+    <a href="https://wa.me/@whatsappNumber"
+       class="sg-whatsapp-fab" target="_blank" rel="noopener noreferrer"
+       title="Contáctanos por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="36" height="36"
+             fill="white">
+            <path d="M16 0C7.163 0 0 7.163 0 16c0 2.824.737 5.474 2.027 7.776L0 32l8.467-2.001A15.93 15.93 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.762-1.843l-.484-.286-5.028 1.188 1.228-4.892-.318-.502A13.23 13.23 0 0 1 2.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.273-9.961c-.398-.199-2.354-1.162-2.719-1.294-.365-.133-.631-.199-.897.199-.266.398-1.030 1.294-1.263 1.560-.232.265-.465.299-.863.100-.398-.199-1.680-.619-3.200-1.975-1.183-1.056-1.981-2.359-2.214-2.757-.232-.398-.025-.614.175-.812.179-.178.398-.465.598-.698.199-.232.265-.398.398-.664.132-.266.066-.498-.033-.697-.1-.199-.897-2.162-1.230-2.960-.323-.778-.651-.673-.897-.685l-.764-.013c-.266 0-.698.1-.1063.498-.365.398-1.396 1.364-1.396 3.327 0 1.962 1.430 3.860 1.629 4.126.199.265 2.815 4.299 6.821 6.030.953.412 1.697.657 2.278.841.957.305 1.828.262 2.516.159.768-.114 2.354-.962 2.686-1.891.332-.930.332-1.727.232-1.891-.099-.166-.365-.265-.764-.465z"/>
+        </svg>
+        <span>WhatsApp</span>
+    </a>
+
+    <!-- Modal Detalle Servicio -->
+    <div class="modal fade" id="serviceDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content sg-svc-modal-content">
+                <button type="button" class="sg-modal-close" data-bs-dismiss="modal" aria-label="Cerrar">&#x2715;</button>
+                <div class="row g-0 align-items-stretch">
+                    <div class="col-lg-5 sg-svc-modal-text" id="svcModalText"></div>
+                    <div class="col-lg-7 sg-svc-modal-carousel" id="svcModalCarousel"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Lightbox -->
+    <div class="modal fade" id="sgLightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered sg-lightbox-dialog">
+            <div class="modal-content sg-lightbox-content">
+                <button type="button" class="sg-lightbox-close" data-bs-dismiss="modal" aria-label="Cerrar">&#x2715;</button>
+                <img id="sgLightboxImg" src="" alt="" class="sg-lightbox-full-img" />
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>
