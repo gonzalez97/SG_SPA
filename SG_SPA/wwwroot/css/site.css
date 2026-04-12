@@ -123,7 +123,10 @@ body {
 .sg-hero-logo {
     width: 400px;
     max-width: 90vw;
-    filter: drop-shadow(0 4px 20px rgba(0,0,0,0.6));
+    /* Sombra que sigue el contorno real del PNG */
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.5)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+    border-radius: 0; /* ya no necesitas esto */
+    padding: 0; /* ni esto */
 }
 
 .sg-hero-tagline {

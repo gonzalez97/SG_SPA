@@ -81,14 +81,15 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="sg-svc-card">
                         <div class="sg-svc-card-icon">&#9881;</div>
-                        <h4 class="sg-svc-card-title">Demoliciones</h4>
+                        <h4 class="sg-svc-card-title">Demolición totales y parciales</h4>
                         <p class="sg-svc-card-desc">
                             Realizamos demoliciones totales y parciales con maquinaria especializada
-                            y un equipo altamente capacitado.
+                            y un equipo altamente capacitado. Trabajamos bajo estrictos protocolos
+                            de seguridad.
                         </p>
                         <button class="sg-btn-ver-mas"
                                 data-detail="demoliciones"
-                                data-images='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(imgsDemoliciones))'>
+                                data-images='@Html.Raw(System.Text.Json.JsonSerializer.Serialize(imgsDemoliciones))'> 
                             + Ver más
                         </button>
                     </div>
@@ -98,10 +99,9 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="sg-svc-card">
                         <div class="sg-svc-card-icon">&#9744;</div>
-                        <h4 class="sg-svc-card-title">Limpieza de Materiales</h4>
+                        <h4 class="sg-svc-card-title">Desmantelación de tiendas comerciales y edificios</h4>
                         <p class="sg-svc-card-desc">
-                            Ofrecemos servicios completos de limpieza, clasificación y retiro de
-                            escombros y residuos de construcción.
+                            Desmantelacion planificadas de tiendas, oficinas y edificaciones completas, priorizando la recuperación.
                         </p>
                         <button class="sg-btn-ver-mas"
                                 data-detail="limpieza"
@@ -115,7 +115,7 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="sg-svc-card">
                         <div class="sg-svc-card-icon">&#9636;</div>
-                        <h4 class="sg-svc-card-title">Obras</h4>
+                        <h4 class="sg-svc-card-title">Cierros perimetrales</h4>
                         <p class="sg-svc-card-desc">
                             Fabricación e instalación de cierres perimetrales metálicos y acústicos
                             para proyectos residenciales, comerciales e industriales.
@@ -132,7 +132,7 @@
                 <div class="col-lg-4 col-md-6">
                     <div class="sg-svc-card">
                         <div class="sg-svc-card-icon">&#9888;</div>
-                        <h4 class="sg-svc-card-title">Retiro de Asbesto</h4>
+                        <h4 class="sg-svc-card-title">Manipulación, retiro y disposición final asbesto</h4>
                         <p class="sg-svc-card-desc">
                             Retiro seguro y controlado de materiales con asbesto con certificación
                             y equipamiento especializado.
@@ -170,7 +170,7 @@
     <div class="d-none" aria-hidden="true">
 
         <div id="detail-demoliciones">
-            <h2 class="sg-service-title">Demoliciones</h2>
+            <h2 class="sg-service-title">Demoliciones totales y parciales</h2>
             <div class="sg-title-bar"></div>
             <p class="sg-service-desc">
                 Realizamos demoliciones totales y parciales con maquinaria especializada
@@ -192,28 +192,19 @@
         </div>
 
         <div id="detail-limpieza">
-            <h2 class="sg-service-title">Limpieza de Materiales</h2>
+            <h2 class="sg-service-title">Desmantelación de tiendas comerciales y edificios</h2>
             <div class="sg-title-bar"></div>
             <p class="sg-service-desc">
-                Ofrecemos servicios completos de limpieza, clasificación y retiro de
-                escombros y residuos de construcción. Gestionamos los desechos de forma
-                organizada y responsable, manteniendo su obra o propiedad impecable.
+                Ejecutamos desmantelaciones planificadas de tiendas, oficinas y edificaciones completas, priorizando la recuperación de materiales reutilizables y el cumplimiento normativo. 
             </p>
             <p class="sg-service-desc">
-                Cumplimos rigurosamente con las normativas medioambientales para la
-                disposición de residuos sólidos. Separamos los materiales recuperables
-                de los desechos finales, optimizando costos y contribuyendo al reciclaje.
+                Nos encargamos de desmontar techumbres, tabiques, instalaciones y estructuras con precisión, dejando el espacio listo para nuevos proyectos. 
+               Todo el proceso se realiza de forma segura, rápida y con mínimo impacto para el entorno o zonas activas del inmueble.
             </p>
-            <ul class="sg-service-list">
-                <li>Retiro de escombros en general</li>
-                <li>Clasificación de residuos de obra</li>
-                <li>Limpieza post-demolición</li>
-                <li>Disposición final autorizada</li>
-            </ul>
-        </div>
+        </div> 
 
         <div id="detail-obras">
-            <h2 class="sg-service-title">Obras</h2>
+            <h2 class="sg-service-title">Cierros perimetrales</h2>
             <div class="sg-title-bar"></div>
             <p class="sg-service-desc">
                 Nos especializamos en la fabricación e instalación de cierres perimetrales
@@ -235,25 +226,16 @@
         </div>
 
         <div id="detail-asbesto">
-            <h2 class="sg-service-title">Retiro de Asbesto</h2>
+            <h2 class="sg-service-title">Manipulación, retiro y disposición final asbesto</h2>
             <div class="sg-title-bar"></div>
             <p class="sg-service-desc">
-                Realizamos el retiro seguro y controlado de materiales con asbesto
-                (amianto) en inmuebles residenciales, comerciales e industriales.
-                Nuestro equipo cuenta con la certificación y el equipamiento necesario
-                para ejecutar este trabajo minimizando el riesgo de exposición a fibras.
+                somos especialistas certificados en el manejo de materiales con asbesto (MCA). 
+                Ejecutamos cada etapa del proceso, desde la identificación y encapsulado hasta el retiro seguro y su disposición final en vertederos autorizados, cumpliendo estrictamente con la normativa chilena y los protocolos de la SEREMI de Salud. 
+                
             </p>
             <p class="sg-service-desc">
-                Cumplimos estrictamente con las normativas del Ministerio de Salud y
-                medioambientales vigentes en materia de manejo de sustancias peligrosas,
-                garantizando la disposición final del material en sitios autorizados.
+                Protegemos la salud de las personas y el medio ambiente con equipos certificados, personal capacitado y trazabilidad total del residuo.
             </p>
-            <ul class="sg-service-list">
-                <li>Diagnóstico y evaluación de riesgo</li>
-                <li>Retiro con protocolo de seguridad certificado</li>
-                <li>Embalaje y transporte especializado</li>
-                <li>Disposición final en sitio autorizado</li>
-            </ul>
         </div>
 
         <div id="detail-ventas">
@@ -350,7 +332,7 @@
                             <label for="Telefono" class="form-label sg-label">Teléfono * (mínimo 8 caracteres)</label>
                             <input type="tel" class="form-control sg-input" id="Telefono"
                                    name="Telefono" placeholder="+56 9 XXXX XXXX"
-                                   minlength="8" required />
+                                   minlength="8" maxlength="12" required />
                         </div>
                         <div class="mb-4">
                             <label for="Comentario" class="form-label sg-label">Comentario *</label>

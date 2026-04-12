@@ -1,15 +1,16 @@
+using MailKit.Net.Smtp;
+using MailKit.Security;
 using Microsoft.AspNetCore.Mvc;
+using MimeKit;
 using SG_SPA.Models;
 using System.Diagnostics;
-using System.Net;
-using System.Net.Mail;
 
 namespace SG_SPA.Controllers
 {
     public class HomeController : Controller
     {
         private static readonly HashSet<string> ImageExtensions =
-            new(StringComparer.OrdinalIgnoreCase) { ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif" };
+            new(StringComparer.OrdinalIgnoreCase) { ".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif", ".mp4" };
 
         private readonly IConfiguration _config;
         private readonly ILogger<HomeController> _logger;
@@ -73,27 +74,26 @@ namespace SG_SPA.Controllers
                 string recipient    = smtp["RecipientEmail"] ?? "m.gonzalez.97@outlook.com";
                 string senderName   = smtp["SenderName"]    ?? "SG Demoliciones Web";
 
-                using var client = new SmtpClient(smtpServer, smtpPort)
+                var message = new MimeMessage();
+                message.From.Add(new MailboxAddress(senderName, username));
+                message.To.Add(new MailboxAddress("", recipient));
+                message.ReplyTo.Add(new MailboxAddress(model.NombreCompleto, model.Email));
+                message.Subject = $"Contacto Web - {model.NombreCompleto}";
+                message.Body = new TextPart("plain")
                 {
-                    EnableSsl   = true,
-                    Credentials = new NetworkCredential(username, password)
+                    Text = $"Nuevo mensaje de contacto desde el sitio web:\n\n" +
+                           $"Nombre:   {model.NombreCompleto}\n" +
+                           $"Email:    {model.Email}\n" +
+                           $"Teléfono: {model.Telefono}\n\n" +
+                           $"Comentario:\n{model.Comentario}"
                 };
 
-                var mail = new MailMessage
-                {
-                    From       = new MailAddress(username, senderName),
-                    Subject    = $"Contacto Web - {model.NombreCompleto}",
-                    Body       = $"Nuevo mensaje de contacto desde el sitio web:\n\n" +
-                                 $"Nombre:   {model.NombreCompleto}\n" +
-                                 $"Email:    {model.Email}\n" +
-                                 $"Teléfono: {model.Telefono}\n\n" +
-                                 $"Comentario:\n{model.Comentario}",
-                    IsBodyHtml = false
-                };
-                mail.To.Add(recipient);
-                mail.ReplyToList.Add(new MailAddress(model.Email, model.NombreCompleto));
-
-                await client.SendMailAsync(mail);
+                using var client = new SmtpClient();
+                client.ServerCertificateValidationCallback = (s, c, h, e) => true;
+                await client.ConnectAsync(smtpServer, smtpPort, SecureSocketOptions.SslOnConnect);
+                await client.AuthenticateAsync(username, password);
+                await client.SendAsync(message);
+                await client.DisconnectAsync(true);
 
                 return Json(new { success = true, message = "¡Mensaje enviado correctamente! Nos pondremos en contacto pronto." });
             }

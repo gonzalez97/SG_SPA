@@ -62,8 +62,8 @@ document.addEventListener('DOMContentLoaded', function () {
         contactForm.addEventListener('submit', async function (e) {
             e.preventDefault();
 
-            const btnEnviar  = document.getElementById('btnEnviar');
-            const btnText    = document.getElementById('btnText');
+            const btnEnviar = document.getElementById('btnEnviar');
+            const btnText = document.getElementById('btnText');
             const btnSpinner = document.getElementById('btnSpinner');
 
             // Validación teléfono mínimo 8 caracteres
@@ -80,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             try {
                 const formData = new FormData(contactForm);
-                const token    = contactForm.querySelector('input[name="__RequestVerificationToken"]');
+                const token = contactForm.querySelector('input[name="__RequestVerificationToken"]');
 
                 const response = await fetch('/Home/Contact', {
                     method: 'POST',
@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // ── Lightbox: abrir imagen del carrusel en modal ──────────────
     const lightboxModal = document.getElementById('sgLightboxModal');
-    const lightboxImg   = document.getElementById('sgLightboxImg');
+    const lightboxImg = document.getElementById('sgLightboxImg');
     if (lightboxModal && lightboxImg) {
         const bsLightbox = new bootstrap.Modal(lightboxModal, { backdrop: true, keyboard: true });
         document.addEventListener('click', function (e) {
@@ -149,6 +149,33 @@ document.addEventListener('DOMContentLoaded', function () {
                 var carouselEl = carouselCol.querySelector('.carousel');
                 if (carouselEl) {
                     new bootstrap.Carousel(carouselEl, { ride: true, interval: 4000 });
+
+                    // Cargar imagen/video cuando cambia el slide (lazy loading)
+                    carouselEl.addEventListener('slide.bs.carousel', function (e) {
+                        // Pausar videos al cambiar slide
+                        carouselEl.querySelectorAll('video').forEach(function (v) { v.pause(); });
+
+                        // Cargar el recurso del próximo slide si aún no se cargó
+                        var items = carouselEl.querySelectorAll('.carousel-item');
+                        var nextItem = items[e.to];
+                        if (nextItem) {
+                            // Lazy load imagen
+                            var lazyImg = nextItem.querySelector('img.sg-lazy[data-src]');
+                            if (lazyImg) {
+                                lazyImg.src = lazyImg.getAttribute('data-src');
+                                lazyImg.removeAttribute('data-src');
+                                lazyImg.classList.remove('sg-lazy');
+                            }
+                            // Lazy load video
+                            var lazyVideo = nextItem.querySelector('video.sg-lazy[data-src]');
+                            if (lazyVideo) {
+                                lazyVideo.src = lazyVideo.getAttribute('data-src');
+                                lazyVideo.removeAttribute('data-src');
+                                lazyVideo.classList.remove('sg-lazy');
+                                lazyVideo.load();
+                            }
+                        }
+                    });
                 }
 
                 var bsModal = bootstrap.Modal.getInstance(serviceDetailModal) || new bootstrap.Modal(serviceDetailModal);
@@ -167,15 +194,37 @@ document.addEventListener('DOMContentLoaded', function () {
             return '<div class="sg-svc-modal-no-img"><p>Sin imágenes disponibles.</p></div>';
         }
         var id = 'carouselSvc-' + key;
+
         var indicators = images.map(function (_, i) {
             return '<button type="button" data-bs-target="#' + id + '" data-bs-slide-to="' + i + '"' +
                 (i === 0 ? ' class="active"' : '') + '></button>';
         }).join('');
+
         var items = images.map(function (src, i) {
-            return '<div class="carousel-item' + (i === 0 ? ' active' : '') + '">' +
-                '<img src="' + src + '" class="d-block w-100 sg-carousel-img sg-svc-modal-img" alt="Imagen ' + (i + 1) + '" />' +
-                '</div>';
+            var isVideo = src.toLowerCase().endsWith('.mp4');
+            var media;
+
+            if (isVideo) {
+                if (i === 0) {
+                    // Primer video: carga inmediata
+                    media = '<video src="' + src + '" class="d-block w-100 sg-svc-modal-img" controls playsinline preload="metadata"></video>';
+                } else {
+                    // Resto de videos: lazy load
+                    media = '<video class="d-block w-100 sg-svc-modal-img sg-lazy" controls playsinline preload="none" data-src="' + src + '"></video>';
+                }
+            } else {
+                if (i === 0) {
+                    // Primera imagen: carga inmediata
+                    media = '<img src="' + src + '" class="d-block w-100 sg-carousel-img sg-svc-modal-img" alt="Imagen 1" />';
+                } else {
+                    // Resto de imágenes: lazy load
+                    media = '<img data-src="' + src + '" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" class="d-block w-100 sg-carousel-img sg-svc-modal-img sg-lazy" alt="Imagen ' + (i + 1) + '" loading="lazy" />';
+                }
+            }
+
+            return '<div class="carousel-item' + (i === 0 ? ' active' : '') + '">' + media + '</div>';
         }).join('');
+
         return '<div id="' + id + '" class="carousel slide sg-carousel" data-bs-ride="carousel">' +
             '<div class="carousel-indicators">' + indicators + '</div>' +
             '<div class="carousel-inner">' + items + '</div>' +
