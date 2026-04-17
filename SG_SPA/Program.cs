@@ -32,4 +32,28 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.MapGet("/sitemap.xml", async context =>
+{
+    var urls = new[]
+    {
+        "https://sgdemolicionyasbesto.cl/",
+    };
+
+    var sb = new System.Text.StringBuilder();
+    sb.AppendLine("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+    sb.AppendLine("<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">");
+    foreach (var url in urls)
+    {
+        sb.AppendLine("<url>");
+        sb.AppendLine($"<loc>{url}</loc>");
+        sb.AppendLine("<changefreq>monthly</changefreq>");
+        sb.AppendLine("<priority>1.0</priority>");
+        sb.AppendLine("</url>");
+    }
+    sb.AppendLine("</urlset>");
+
+    context.Response.ContentType = "application/xml";
+    await context.Response.WriteAsync(sb.ToString());
+});
+
 app.Run();
