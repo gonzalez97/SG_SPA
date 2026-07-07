@@ -1,12 +1,29 @@
+
+using Microsoft.AspNetCore.DataProtection;
+
 var builder = WebApplication.CreateBuilder(args);
 
+
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new System.IO.DirectoryInfo(
+        Path.Combine(builder.Environment.ContentRootPath, "keys")));
 
 var app = builder.Build();
 
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
+    app.UseExceptionHandler(exceptionHandlerApp =>
+    {
+        exceptionHandlerApp.Run(async context =>
+        {
+            var feature = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerPathFeature>();
+            var logger = context.RequestServices.GetRequiredService<ILogger<Program>>();
+            logger.LogError(feature?.Error, "Unhandled exception at {Path}", feature?.Path);
+            context.Response.Redirect("/Home/Error");
+        });
+    });
     app.UseHsts();
 }
 
@@ -32,6 +49,16 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+app.MapGet("/scripts/app", async context =>
+{
+    var env = context.RequestServices.GetRequiredService<IWebHostEnvironment>();
+    var path = Path.Combine(env.WebRootPath, "js", "site.js");
+    if (!File.Exists(path)) { context.Response.StatusCode = 404; return; }
+    context.Response.ContentType = "application/javascript; charset=utf-8";
+    context.Response.Headers["Cache-Control"] = "public, max-age=3600";
+    await context.Response.SendFileAsync(path);
+});
+
 app.MapGet("/sitemap.xml", async context =>
 {
     var urls = new[]
@@ -55,5 +82,6 @@ app.MapGet("/sitemap.xml", async context =>
     context.Response.ContentType = "application/xml";
     await context.Response.WriteAsync(sb.ToString());
 });
+
 
 app.Run();

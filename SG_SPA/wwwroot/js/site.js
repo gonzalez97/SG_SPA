@@ -114,6 +114,47 @@ document.addEventListener('DOMContentLoaded', function () {
         alertBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    // ── Carrusel Central ─────────────────────────────────────────
+    const carruselCentralEl = document.getElementById('carruselCentral');
+    if (carruselCentralEl) {
+        const bsCentral = bootstrap.Carousel.getInstance(carruselCentralEl) ||
+                          new bootstrap.Carousel(carruselCentralEl);
+
+        carruselCentralEl.addEventListener('slide.bs.carousel', function (e) {
+            carruselCentralEl.querySelectorAll('video').forEach(function (v) { v.pause(); });
+
+            var items = carruselCentralEl.querySelectorAll('.carousel-item');
+            var nextItem = items[e.to];
+            if (nextItem) {
+                var lazyImg = nextItem.querySelector('img.sg-lazy[data-src]');
+                if (lazyImg) {
+                    lazyImg.src = lazyImg.getAttribute('data-src');
+                    lazyImg.removeAttribute('data-src');
+                    lazyImg.classList.remove('sg-lazy');
+                }
+                var lazyVideo = nextItem.querySelector('video.sg-lazy[data-src]');
+                if (lazyVideo) {
+                    lazyVideo.src = lazyVideo.getAttribute('data-src');
+                    lazyVideo.removeAttribute('data-src');
+                    lazyVideo.classList.remove('sg-lazy');
+                    lazyVideo.load();
+                }
+            }
+        });
+
+        carruselCentralEl.addEventListener('slid.bs.carousel', function () {
+            var activeItem = carruselCentralEl.querySelector('.carousel-item.active');
+            var video = activeItem ? activeItem.querySelector('video') : null;
+            if (video) {
+                bsCentral.pause();
+                video.addEventListener('ended', function () {
+                    bsCentral.next();
+                    bsCentral.cycle();
+                }, { once: true });
+            }
+        });
+    }
+
     // ── Lightbox: abrir imagen del carrusel en modal ──────────────
     const lightboxModal = document.getElementById('sgLightboxModal');
     const lightboxImg = document.getElementById('sgLightboxImg');

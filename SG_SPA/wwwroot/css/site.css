@@ -121,7 +121,7 @@ body {
 }
 
 .sg-hero-logo {
-    width: 400px;
+    width: 700px;
     max-width: 90vw;
     /* Sombra que sigue el contorno real del PNG */
     filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.5)) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
@@ -287,6 +287,36 @@ body {
     height: 10px;
     background: var(--sg-yellow);
     border-radius: 50%;
+}
+
+/* =========================================================
+   CARRUSEL CENTRAL
+   ========================================================= */
+.sg-section-carrusel-central {
+    padding: 2rem 0;
+    background: var(--sg-gray-dark);
+    border-top: 4px solid var(--sg-yellow-dark);
+    border-bottom: 4px solid var(--sg-yellow-dark);
+}
+
+.sg-central-carousel-img {
+    height: 460px;
+    object-fit: contain;
+    object-position: center;
+    background: #000;
+}
+
+.sg-central-carousel-video {
+    height: 460px;
+    width: 100%;
+    background: #000;
+}
+
+@media (max-width: 767px) {
+    .sg-central-carousel-img,
+    .sg-central-carousel-video {
+        height: 260px;
+    }
 }
 
 /* =========================================================

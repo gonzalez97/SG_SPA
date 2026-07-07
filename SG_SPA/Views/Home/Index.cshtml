@@ -29,7 +29,7 @@
     <nav id="mainNav" class="navbar navbar-expand-lg fixed-top sg-navbar">
         <div class="container-fluid px-4">
             <a class="navbar-brand" href="#inicio">
-                <img src="~/img/logo/SG_logo_sin_fondo.png" alt="SG Logo" height="48" />
+                <img src="~/img/logo/SG_logo_oscuro.jpeg" alt="SG Logo" height="48" />
             </a>
             <button class="navbar-toggler sg-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navMenu" aria-controls="navMenu"
@@ -75,6 +75,79 @@
                     </svg>
                 </a>
             </div>
+        </div>
+    </section>
+
+    <!-- ===== CARRUSEL CENTRAL ===== -->
+    <section class="sg-section-carrusel-central">
+        <div class="container">
+        <div id="carruselCentral" class="carousel slide" data-bs-ride="carousel"
+             data-bs-interval="4500" data-bs-pause="hover">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carruselCentral" data-bs-slide-to="0"
+                        class="active" aria-current="true" aria-label="Imagen 1"></button>
+                <button type="button" data-bs-target="#carruselCentral" data-bs-slide-to="1"
+                        aria-label="Imagen 2"></button>
+                <button type="button" data-bs-target="#carruselCentral" data-bs-slide-to="2"
+                        aria-label="Imagen 3"></button>
+                <button type="button" data-bs-target="#carruselCentral" data-bs-slide-to="3"
+                        aria-label="Imagen 4"></button>
+                <button type="button" data-bs-target="#carruselCentral" data-bs-slide-to="4"
+                        aria-label="Video 1"></button>
+                <button type="button" data-bs-target="#carruselCentral" data-bs-slide-to="5"
+                        aria-label="Video 2"></button>
+            </div>
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+                    <img src="/img/carrusel%20central/WhatsApp%20Image%202026-05-04%20at%2016.53.24.jpeg"
+                         class="d-block w-100 sg-central-carousel-img sg-carousel-img"
+                         alt="Trabajos SG Demoliciones" />
+                </div>
+
+                <div class="carousel-item">
+                    <img data-src="/img/carrusel%20central/WhatsApp%20Image%202026-05-04%20at%2016.53.24%20%281%29.jpeg"
+                         src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                         class="d-block w-100 sg-central-carousel-img sg-carousel-img sg-lazy"
+                         alt="Trabajos SG Demoliciones" loading="lazy" />
+                </div>
+
+                <div class="carousel-item">
+                    <img data-src="/img/carrusel%20central/WhatsApp%20Image%202026-05-04%20at%2016.53.24%20%282%29.jpeg"
+                         src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                         class="d-block w-100 sg-central-carousel-img sg-carousel-img sg-lazy"
+                         alt="Trabajos SG Demoliciones" loading="lazy" />
+                </div>
+
+                <div class="carousel-item">
+                    <img data-src="/img/carrusel%20central/WhatsApp%20Image%202026-05-04%20at%2016.53.24%20%283%29.jpeg"
+                         src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+                         class="d-block w-100 sg-central-carousel-img sg-carousel-img sg-lazy"
+                         alt="Trabajos SG Demoliciones" loading="lazy" />
+                </div>
+
+                <div class="carousel-item">
+                    <video class="d-block sg-central-carousel-video sg-lazy" controls preload="none"
+                           data-src="/img/carrusel%20central/WhatsApp%20Video%202026-05-04%20at%2016.53.24.mp4">
+                    </video>
+                </div>
+
+                <div class="carousel-item">
+                    <video class="d-block sg-central-carousel-video sg-lazy" controls preload="none"
+                           data-src="/img/carrusel%20central/WhatsApp%20Video%202026-05-04%20at%2016.53.25.mp4">
+                    </video>
+                </div>
+
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carruselCentral" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carruselCentral" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Siguiente</span>
+            </button>
+        </div>
         </div>
     </section>
 
@@ -405,8 +478,8 @@
         </div>
     </div>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" ></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/scripts/app"></script>
 </body>
 </html>
